@@ -1,0 +1,37 @@
+"""config.py —— 应用级配置（窗口参数、演示节奏、小组信息）。
+
+这个文件故意保持“只有一个地方能改”的风格：主窗口尺寸、自动演示的
+间隔、默认启动页都集中在这里。多人协作时，谁改了窗口参数都能在 diff
+里一眼看到——我们在 Git 实验中正是用这个文件“制造”了一次合并冲突。
+"""
+
+from __future__ import annotations
+
+APP_NAME = "BitLab"
+APP_TITLE = "BitLab · 计算机基础概念可视化实验室"
+APP_SUBTITLE = "补码运算 · 进制转换 · IEEE 754 单精度浮点"
+VERSION = "1.0.0"
+
+# ---- 主窗口 ----------------------------------------------------------------
+WINDOW_WIDTH = 1280
+WINDOW_HEIGHT = 800
+WINDOW_MIN_WIDTH = 1180
+WINDOW_MIN_HEIGHT = 720
+
+# ---- 自动演示节奏 ----------------------------------------------------------
+# 三档速度对应“自动播放”时每一步之间的毫秒数
+SPEED_PRESETS: dict[str, int] = {
+    "slow": 1500,
+    "normal": 900,
+    "fast": 400,
+}
+DEFAULT_SPEED = "normal"
+
+# ---- 页面 ------------------------------------------------------------------
+START_PAGE = "convert"
+PAGE_ORDER: tuple[str, ...] = ("convert", "adder", "float32")
+
+# ---- 小组信息（用于界面页脚与 README） ------------------------------------
+COURSE_NAME = "计算机与专业基础研讨"
+TEAM_NAME = "BitLab 小组"
+REPO_URL = "https://gitee.com/cs-intro-2026/bitlab-complement-lab"

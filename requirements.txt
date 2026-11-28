@@ -1,0 +1,8 @@
+# BitLab 运行依赖
+#
+# 本项目只使用 Python 标准库（tkinter 用于图形界面），
+# 不需要安装任何第三方包即可运行：
+#     python main.py
+#
+# 仅当需要重新生成 README 截图时，才需要 Pillow（用于抓屏）：
+#     pip install Pillow>=10.0
