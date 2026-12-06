@@ -13,8 +13,8 @@ APP_SUBTITLE = "补码运算 · 进制转换 · IEEE 754 单精度浮点"
 VERSION = "1.0.0"
 
 # ---- 主窗口 ----------------------------------------------------------------
-WINDOW_WIDTH = 1280
-WINDOW_HEIGHT = 800
+WINDOW_WIDTH = 1320
+WINDOW_HEIGHT = 820
 WINDOW_MIN_WIDTH = 1180
 WINDOW_MIN_HEIGHT = 720
 
@@ -22,7 +22,7 @@ WINDOW_MIN_HEIGHT = 720
 # 三档速度对应“自动播放”时每一步之间的毫秒数
 SPEED_PRESETS: dict[str, int] = {
     "slow": 1500,
-    "normal": 900,
+    "normal": 800,
     "fast": 400,
 }
 DEFAULT_SPEED = "normal"
