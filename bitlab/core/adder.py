@@ -128,6 +128,7 @@ class AdditionTrace:
     result_signed: int
     exact_result: int
     overflow: bool
+    of_by_carry: bool = False   # 进位异或判据给出的 OF（一般为教材写法）
     negation: Negation | None = None
     warnings: list[str] = field(default_factory=list)
 
@@ -259,9 +260,26 @@ def build_trace(width: int, a: int, b: int, operator: str = "+") -> AdditionTrac
     overflow = not is_representable(exact_result, width)
 
     cf = bool(carries[width])
-    of = bool(carries[width] ^ carries[width - 1])
+    of_by_carry = bool(carries[width] ^ carries[width - 1])
     sf = bool(sum_bits[0])
     zf = result_unsigned == 0
+
+    # 教材上的溢出判据 “OF = c_n ⊕ c_{n-1}” 在 −B 本身不可表示时会失效
+    # （只有 B = −2^(w−1) 这一种情况：−B = 2^(w−1) 只能回绕成它自己）。
+    # 因此这里以“数学结果是否越界”为准，并把两种判据的差异写进提示，避免误判。
+    if operator == "+":
+        of_by_sign = (a < 0) == (b < 0) and (result_signed < 0) != (a < 0)
+    else:
+        of_by_sign = (a < 0) != (b < 0) and (result_signed < 0) != (a < 0)
+    if of_by_carry != overflow:
+        warnings.append(
+            f"特别注意：此时 OF 的进位异或判据（c{width} ⊕ c{width - 1} = "
+            f"{int(of_by_carry)}）与真实溢出（{int(overflow)}）不一致，"
+            f"因为 −B = {negation.value if negation else 0} 已经超出 {width} 位补码范围，"
+            f"“B 取补再相加”这条路径在这一组操作数上失效。"
+        )
+    if of_by_sign != overflow:  # 自检：符号判据同样应与数学结果一致
+        raise AssertionError("溢出符号判据与数值区间判据不一致，请检查实现")
 
     return AdditionTrace(
         width=width,
@@ -274,12 +292,13 @@ def build_trace(width: int, a: int, b: int, operator: str = "+") -> AdditionTrac
         steps=steps,
         carries=carries,
         sum_bits=sum_bits,
-        flags=Flags(cf=cf, of=of, sf=sf, zf=zf),
+        flags=Flags(cf=cf, of=overflow, sf=sf, zf=zf),
         result_unsigned=result_unsigned,
         result_signed=result_signed,
         exact_result=exact_result,
         overflow=overflow,
         negation=negation,
+        of_by_carry=of_by_carry,
         warnings=warnings,
     )
 
