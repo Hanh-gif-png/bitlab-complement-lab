@@ -363,7 +363,7 @@ class AdderPage(tk.Frame):
             for row in (self.row_signed, self.row_unsigned, self.row_hex, self.row_exact):
                 row.set_value("—")
             self.lbl_story.configure(
-                text="执行到第 w 步后，这里会给出四个标志位的取值与十进制对照。",
+                text="执行完成后，这里会给出四个标志位的取值与十进制对照。",
                 fg=CO["text_faint"],
             )
 

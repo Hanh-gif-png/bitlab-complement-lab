@@ -113,7 +113,7 @@
 
 系统采用**两层架构 + 一条测试线**：界面层只负责“把过程数据画出来”，核心算法层只负责“算出过程数据”，两者之间通过 `dataclass` 传递，不共享任何全局状态。
 
-![BitLab 分层架构](images/architecture.png)
+![BitLab 分层架构](docs/images/architecture.png)
 
 *图 3-1　分层架构：`main.py` 启动 → 界面层组装页面 → 调用核心算法 → 拿回过程数据对象 → Canvas 渲染。*
 
@@ -346,15 +346,15 @@ ZF = (结果 == 0)
 | 警告琥珀 | `#FFC857` | 进位、当前列、提示 |
 | 溢出红 | `#FF6B6B` | OF、错误、溢出结论 |
 
-![进制转换页面](<../screenshots/01_convert_8bit.png>)
+![进制转换页面](screenshots/01_convert_8bit.png)
 
 *图 5-1　进制转换页：-13 的六步推导，第 5 步“求补码”高亮。*
 
-![补码加减法页面](<../screenshots/04_adder_overflow.png>)
+![补码加减法页面](screenshots/04_adder_overflow.png)
 
 *图 5-2　补码加减法页：100 + 28 溢出为 -128，OF 被置 1（红框）。*
 
-![IEEE 754 页面](<../screenshots/06_float32.png>)
+![IEEE 754 页面](screenshots/06_float32.png)
 
 *图 5-3　IEEE 754 页：-6.75 的符号、阶码、尾数拆解。*
 

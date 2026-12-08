@@ -14,6 +14,7 @@ import tkinter.font as tkfont
 from typing import Callable, Sequence
 
 from .theme import CO, F, FM, FMpx, Fpx, S, mix, rounded_rect, subscript
+from ..core.adder import FULL_ADDER_TRUTH
 
 
 # --------------------------------------------------------------------------- #
@@ -532,7 +533,7 @@ class AdderBoard(tk.Canvas):
                         f"机器结果 {trace.result_signed}（{trace.result_hex}）")
             else:
                 hint = "蓝 = A　紫 = B′（减法时为 −B 的补码）　绿 = 结果　进位从低位向高位传递"
-            self.create_text(width_px / 2, hint_y, text=hint,
+            self.create_text((left + grid_right) / 2, hint_y, text=hint,
                              fill=CO["text_faint"], font=F(9))
 
         # 7) 右侧“当前全加器”面板
@@ -557,42 +558,57 @@ class AdderBoard(tk.Canvas):
             return
 
         step = trace.steps[self._active]
-        cursor = y + S(44)
+        cursor = y + S(42)
         self.create_text(x + pad, cursor, anchor="w",
                          text=f"第 {step.index} 位 · 权重 2^{step.index}",
                          fill=CO["text_dim"], font=F(10))
-        cursor += S(26)
+        cursor += S(20)
         self.create_text(x + pad, cursor, anchor="w",
                          text=f"a = {step.a}   b = {step.b}   c = {step.carry_in}",
                          fill=CO["text"], font=FM(11))
-        cursor += S(24)
+        cursor += S(18)
         self.create_text(x + pad, cursor, anchor="w",
                          text=f"1 的个数 = {step.a + step.b + step.carry_in}",
-                         fill=CO["text_dim"], font=F(10))
-        cursor += S(26)
+                         fill=CO["text_dim"], font=F(9))
+        cursor += S(14)
         self.create_line(x + pad, cursor, x + width - pad, cursor, fill=CO["line_soft"])
         cursor += S(12)
         self.create_text(x + pad, cursor, anchor="w", text="位和 Σ", fill=CO["text_faint"], font=F(9))
         self.create_text(x + pad + S(46), cursor, anchor="w",
                          text=f"{step.a} ⊕ {step.b} ⊕ {step.carry_in} = {step.total}",
                          fill=CO["green"], font=FM(11))
-        cursor += S(26)
+        cursor += S(22)
         self.create_text(x + pad, cursor, anchor="w", text="进位 C", fill=CO["text_faint"], font=F(9))
         self.create_text(x + pad + S(46), cursor, anchor="w",
                          text=f"{step.carry_out}  (c{subscript(step.index + 1)})",
                          fill=CO["amber"], font=FM(11))
-        cursor += S(26)
-        self.create_text(
-            x + pad, cursor, anchor="w",
-            text="C = a·b + c·(a⊕b)",
-            fill=CO["text_faint"], font=FM(10),
-        )
-        cursor += S(30)
-        self.create_text(
-            x + pad, cursor, anchor="w", width=width - 2 * pad,
-            text="逐位从右向左推进；进位像波浪一样传到高位，所以叫“行波进位”。",
-            fill=CO["text_faint"], font=F(9), justify="left",
-        )
+        cursor += S(20)
+        self.create_text(x + pad, cursor, anchor="w",
+                         text="C = a·b + c·(a⊕b)", fill=CO["text_faint"], font=FM(9))
+
+        # 迷你真值表：把当前这一位的输入组合高亮出来
+        table_top = y + S(170)
+        if y + height - table_top < S(118):
+            return
+        self.create_text(x + pad, table_top, anchor="w", text="一位全加器真值表",
+                         fill=CO["text_dim"], font=F(9, "bold"))
+        header_y = table_top + S(16)
+        self.create_text(x + width / 2, header_y, text="a  b  c  |  Σ  C",
+                         fill=CO["text_faint"], font=FM(8))
+        for row_index, (ta, tb, tc, ts, tcout) in enumerate(FULL_ADDER_TRUTH):
+            row_y = header_y + S(14) + row_index * S(13)
+            active = (ta, tb, tc) == (step.a, step.b, step.carry_in)
+            if active:
+                rounded_rect(self, x + pad - S(4), row_y - S(6), x + width - pad + S(4),
+                             row_y + S(7), S(4),
+                             fill=mix(CO["surface_alt"], CO["amber"], 0.22),
+                             outline=mix(CO["surface_alt"], CO["amber"], 0.6))
+            self.create_text(
+                x + width / 2, row_y, anchor="center",
+                text=f"{ta}  {tb}  {tc}  |  {ts}  {tcout}",
+                fill=CO["amber"] if active else CO["text_faint"],
+                font=FM(8),
+            )
 
 
 class ConvertBoard(tk.Canvas):
@@ -731,7 +747,7 @@ class FloatBoard(tk.Canvas):
         )
         left = S(18)
         right = S(18)
-        group_gap = S(16)
+        group_gap = S(26)
         total_cells = sum(count for _name, count, _color, _value in groups)
         cell_gap = S(2)
         available = width_px - left - right - group_gap * (len(groups) - 1)
@@ -741,25 +757,31 @@ class FloatBoard(tk.Canvas):
 
         x = left
         bit_offset = 0
+        geometry: list[tuple[str, int, str, str, float, float, int]] = []
         for name, count, color, value in groups:
             group_w = count * cell_w + (count - 1) * cell_gap
+            # 先画分组底板，保证后画的标签不会被下一组底板盖住
             rounded_rect(self, x - S(6), y - S(30), x + group_w + S(6), y + cell_h + S(26),
                          S(8), fill=mix(CO["surface"], color, 0.06), outline=CO["line_soft"])
-            self.create_text(x, y - S(14), anchor="w", text=f"{name} · {count} 位",
-                             fill=color, font=F(10, "bold"))
+            geometry.append((name, count, color, value, x, group_w, bit_offset))
+            bit_offset += count
+            x += group_w + group_gap
+
+        for name, count, color, value, start_x, group_w, offset_start in geometry:
+            label = name if count == 1 else f"{name} · {count} 位"
+            self.create_text(start_x, y - S(13), anchor="w", text=label,
+                             fill=color, font=F(9, "bold"))
             for offset in range(count):
-                bit = info.bits[bit_offset + offset]
-                cell_x = x + offset * (cell_w + cell_gap)
+                bit = info.bits[offset_start + offset]
+                cell_x = start_x + offset * (cell_w + cell_gap)
                 fill = mix(CO["surface"], color, 0.34) if bit else CO["bit_c"]
                 rounded_rect(self, cell_x, y, cell_x + cell_w, y + cell_h, S(4),
                              fill=fill, outline=CO["line_soft"])
                 self.create_text(cell_x + cell_w / 2, y + cell_h / 2 + 1, text=str(bit),
                                  fill=color if bit else CO["text_faint"],
                                  font=FMpx(max(8, cell_w * 0.5)))
-            self.create_text(x + group_w / 2, y + cell_h + S(14), text=value,
+            self.create_text(start_x + group_w / 2, y + cell_h + S(14), text=value,
                              fill=CO["text_dim"], font=FM(10))
-            bit_offset += count
-            x += group_w + group_gap
 
         formula = f"值 = (−1)^{info.sign} × {info.significand:.6f} × 2^{info.exponent_unbiased}"
         formula_y = y + cell_h + S(48)
