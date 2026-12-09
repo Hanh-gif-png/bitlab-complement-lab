@@ -1,6 +1,8 @@
 # BitLab · 补码运算与进制转换可视化实验室
 
 > 用一台“看得见进位”的虚拟寄存器，把补码、进制转换和 IEEE 754 从课本插图变成可以单步回放的动画。
+>
+> 仓库地址：<https://github.com/Hanh-gif-png/bitlab-complement-lab>
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![Tkinter](https://img.shields.io/badge/GUI-Tkinter-4CC9F0)
@@ -111,7 +113,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://gitee.com/cs-intro-2026/bitlab-complement-lab.git
+git clone https://github.com/Hanh-gif-png/bitlab-complement-lab.git
 
 # 2. 进入项目目录
 cd bitlab-complement-lab
