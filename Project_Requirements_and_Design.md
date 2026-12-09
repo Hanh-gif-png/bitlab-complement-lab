@@ -9,7 +9,7 @@
 | 文档版本 | **v1.2**（选题审核通过后的修订版） |
 | 更新日期 | 2026-12-08 |
 | 文档状态 | ✅ 已通过选题审核，进入代码实现与验收阶段 |
-| 代码仓库 | <https://github.com/Hanh-gif-png/bitlab-complement-lab> |
+| 代码仓库 | <https://gitee.com/captain-meng/bitlab-complement-lab>（镜像：<https://github.com/Hanh-gif-png/bitlab-complement-lab>） |
 
 ---
 

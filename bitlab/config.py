@@ -37,4 +37,4 @@ PAGE_ORDER: tuple[str, ...] = ("convert", "adder", "float32")
 # ---- 小组信息（用于界面页脚与 README） ------------------------------------
 COURSE_NAME = "计算机与专业基础研讨"
 TEAM_NAME = "BitLab 小组"
-REPO_URL = "https://github.com/Hanh-gif-png/bitlab-complement-lab"
+REPO_URL = "https://gitee.com/captain-meng/bitlab-complement-lab"

@@ -2,7 +2,8 @@
 
 > 用一台“看得见进位”的虚拟寄存器，把补码、进制转换和 IEEE 754 从课本插图变成可以单步回放的动画。
 >
-> 仓库地址：<https://github.com/Hanh-gif-png/bitlab-complement-lab>
+> **主仓库（Gitee）**：<https://gitee.com/captain-meng/bitlab-complement-lab>
+> **镜像（GitHub）**：<https://github.com/Hanh-gif-png/bitlab-complement-lab>
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
 ![Tkinter](https://img.shields.io/badge/GUI-Tkinter-4CC9F0)
@@ -112,8 +113,8 @@
 ### 安装与运行
 
 ```bash
-# 1. 克隆仓库
-git clone https://github.com/Hanh-gif-png/bitlab-complement-lab.git
+# 1. 克隆仓库（Gitee 主仓库；GitHub 镜像同样可用）
+git clone https://gitee.com/captain-meng/bitlab-complement-lab.git
 
 # 2. 进入项目目录
 cd bitlab-complement-lab
@@ -271,6 +272,39 @@ python tools/make_diagrams.py
 ```bash
 git log --graph --pretty=format:'%h %an %ad %s' --date=short
 ```
+
+### 组员如何参与（首次配置）
+
+> 管理员在 Gitee 仓库「管理 → 仓库成员管理」里把你的账号加为**开发者**后，
+> 你就可以直接推送分支（公开仓库不加成员也能读，但只有成员能写）。
+
+```bash
+# 1) 克隆（SSH 需先在 Gitee 绑定自己的公钥；也可用 HTTPS）
+git clone git@gitee.com:captain-meng/bitlab-complement-lab.git
+cd bitlab-complement-lab
+
+# 2) 配置自己的提交身份（不要沿用别人的名字）
+git config user.name "你的名字"
+git config user.email "你的邮箱"
+
+# 3) 从 main 拉出功能分支
+git checkout -b feature/your-module main
+
+# 4) 提交：信息遵循 feat / fix / docs / test / refactor / style 前缀
+git add -A
+git commit -m "feat(ui): 补充 xx 页面的动画"
+
+# 5) 推送分支，然后在 Gitee 上发起 Pull Request，等 review 合并
+git push -u origin feature/your-module
+```
+
+> 已经克隆过 GitHub 版本的，改一下远程地址即可：
+>
+> ```bash
+> git remote set-url origin git@gitee.com:captain-meng/bitlab-complement-lab.git
+> git remote add mirror https://github.com/Hanh-gif-png/bitlab-complement-lab.git  # 可选
+> ```
+
 
 ---
 
