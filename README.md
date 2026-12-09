@@ -5,11 +5,7 @@
 > **主仓库（Gitee）**：<https://gitee.com/captain-meng/bitlab-complement-lab>
 > **镜像（GitHub）**：<https://github.com/Hanh-gif-png/bitlab-complement-lab>
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
-![Tkinter](https://img.shields.io/badge/GUI-Tkinter-4CC9F0)
-![Tests](https://img.shields.io/badge/tests-53%20passed-3DDC97)
-![License](https://img.shields.io/badge/license-MIT-A78BFA)
-![Dependencies](https://img.shields.io/badge/dependencies-0-FFC857)
+`Python 3.9+` · `GUI：Tkinter（零第三方依赖）` · `测试：53 项全部通过` · `License：MIT` · `代码注释：中文`
 
 ---
 
